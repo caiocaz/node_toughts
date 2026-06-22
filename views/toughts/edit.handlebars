@@ -1,0 +1,21 @@
+<div class="auth-container tought-form-container">
+  <h2>Editando um Pensamento</h2>
+  <form action="/toughts/edit" method="POST">
+    <input type="hidden" name="id" value={{tought.id}}>
+    <div class="form-control">
+        <label for="title">Pensamento:</label>
+        <textarea id="title" name="title" placeholder="Digite o pensamento" autocomplete="off" maxlength="200" required>{{tought.title}}</textarea>
+        <small id="char-count" style="margin-top: 0.4em; color: #dcdcdc;">{{tought.title.length}}/200 caracteres</small>
+    </div>
+    <div class="form-control checkbox-control">
+        <label>
+            <input type="checkbox" name="public" {{#if tought.public}}checked{{/if}}>
+            Público (visível para todos)
+        </label>
+    </div>
+    <div class="form-message" id="tought-edit-message"> 
+      <button type="submit" class="btn">Editar Pensamento</button>
+      <a href="/toughts/dashboard" class="btn">Voltar</a>  
+    </div>
+  </form>
+</div>

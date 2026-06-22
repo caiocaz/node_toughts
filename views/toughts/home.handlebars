@@ -1,0 +1,17 @@
+<div class="auth-container">
+    <h2>Todos os Pensamentos</h2>
+    <p>Veja todos os pensamentos públicos criados pela comunidade.</p>
+
+    {{#if toughts.length}}
+        <ul class="toughts-list">
+            {{#each toughts}}
+                <li>
+                    <strong>{{this.title}}</strong>
+                    <span>por {{this.User.name}}</span>
+                </li>
+            {{/each}}
+        </ul>
+    {{else}}
+        <p>Não há pensamentos públicos por enquanto.</p>
+    {{/if}}
+</div>
